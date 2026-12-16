@@ -1,0 +1,79 @@
+korzina = []
+
+def sozdat_pizaa():
+    print("\nСоздание своей пиццы!")
+    print("Выбери ингредиенты:")
+
+    ingredients = []
+
+    print("1. Сыр")
+    print("2. Колбаса")
+    print("3. Грибы")
+    print("4. Помидоры")
+    print("5. Курица")
+    print("6. Оливки")
+    print("7. Закончить создание")
+
+    while True:
+        choice = input("Выбери ингредиент: ")
+
+        if choice == "1":
+            ingredients.append("Сыр")
+        elif choice == "2":
+            ingredients.append("Колбаса")
+        elif choice == "3":
+            ingredients.append("Грибы")
+        elif choice == "4":
+            ingredients.append("Помидоры")
+        elif choice == "5":
+            ingredients.append("Курица")
+        elif choice == "6":
+            ingredients.append("Оливки")
+        elif choice == "7":
+            break
+        else:
+            print("Неверный выбор")
+
+    if len(ingredients) > 0:
+        pizza = "Своя пицца (" + ", ".join(ingredients) + ")"
+        korzina.append(pizza)
+        print("Твоя пицца добавлена в корзину!")
+    else:
+        print("Ты не выбрал ингредиенты")
+
+
+while True:
+    print("\n1. Пепперони")
+    print("2. Маргарита")
+    print("3. 4 сыра")
+    print("4. Гавайская")
+    print("5. Посмотреть корзину")
+    print("6. Удалить пиццу")
+    print("7. Создать свою пиццу")
+    print("8. Выход")
+
+    choice = input("Выбери действие: ")
+
+    if choice == "1":
+        korzina.append("Пепперони")
+    elif choice == "2":
+        korzina.append("Маргарита")
+    elif choice == "3":
+        korzina.append("4 сыра")
+    elif choice == "4":
+        korzina.append("Гавайская")
+    elif choice == "5":
+        print(korzina)
+    elif choice == "6":
+        item = input("Какую пиццу удалить? ")
+        if item in korzina:
+            korzina.remove(item)
+            print("Удалено!")
+        else:
+            print("Такой пиццы нет")
+    elif choice == "7":
+        sozdat_pitstsu()
+    elif choice == "8":
+        break
+    else:
+        print("Неверный выбор")
