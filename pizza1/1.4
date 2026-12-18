@@ -1,0 +1,242 @@
+korzina = []
+
+sklad = {
+    "Сыр": 3000,
+    "Колбаса": 2000,
+    "Грибы": 1500,
+    "Помидоры": 2000,
+    "Курица": 1500,
+    "Оливки": 1000
+}
+
+def sozdat_pitstsu():
+    print("\n=== СОЗДАНИЕ СВОЕЙ ПИЦЦЫ ===")
+
+    ingredients = []
+
+    while True:
+        print("\nДоступные ингредиенты:")
+
+        spisok = list(sklad.keys())
+
+        if len(spisok) == 0:
+            print("На складе нет ингредиентов!")
+            break
+
+        for i, ingredient in enumerate(spisok, 1):
+            print(str(i) + ". " + ingredient)
+
+        print(str(len(spisok) + 1) + ". Посмотреть состав")
+        print(str(len(spisok) + 2) + ". Удалить ингредиент")
+        print(str(len(spisok) + 3) + ". Закончить создание")
+
+        choice = input("Выбери действие: ")
+
+        if choice.isdigit():
+            number = int(choice)
+
+            if 1 <= number <= len(spisok):
+                ingredient = spisok[number - 1]
+
+                if ingredient in ingredients:
+                    print("Этот ингредиент уже добавлен!")
+                else:
+                    ingredients.append(ingredient)
+                    print("Добавлено:", ingredient)
+
+            elif number == len(spisok) + 1:
+                print("Твой состав:", ingredients)
+
+            elif number == len(spisok) + 2:
+                item = input("Что удалить? ")
+
+                if item in ingredients:
+                    ingredients.remove(item)
+                    print("Ингредиент удалён!")
+                else:
+                    print("Такого ингредиента нет")
+
+            elif number == len(spisok) + 3:
+                break
+
+            else:
+                print("Неверный выбор!")
+
+        else:
+            print("Введи число!")
+
+    if len(ingredients) > 0:
+        pizza = "Своя пицца (" + ", ".join(ingredients) + ")"
+        korzina.append(pizza)
+        print("Твоя пицца добавлена в корзину!")
+    else:
+        print("Ты не выбрал ингредиенты.")
+
+
+
+def pokazat_sklad():
+    print("\n=== СКЛАД ИНГРЕДИЕНТОВ ===")
+
+    if len(sklad) == 0:
+        print("Склад пуст!")
+    else:
+        for ingredient, amount in sklad.items():
+            print(ingredient, "-", amount, "г")
+
+    print("========================")
+
+
+
+def dobavit_ingredient():
+    name = input("Название нового ингредиента: ").strip()
+
+    if name == "":
+        print("Название не может быть пустым!")
+        return
+
+    if name in sklad:
+        print("Такой ингредиент уже существует!")
+        return
+
+    try:
+        amount = int(input("Количество в граммах: "))
+
+        if amount <= 0:
+            print("Количество должно быть больше нуля!")
+            return
+
+        sklad[name] = amount
+        print("Ингредиент успешно добавлен!")
+
+    except ValueError:
+        print("Нужно ввести число!")
+
+
+def udalit_ingredient():
+    name = input("Какой ингредиент удалить? ").strip()
+
+    if name in sklad:
+        del sklad[name]
+        print("Ингредиент удалён со склада!")
+    else:
+        print("Такого ингредиента нет!")
+
+
+
+def izmenit_kolichestvo():
+    name = input("Какой ингредиент изменить? ").strip()
+
+    if name not in sklad:
+        print("Такого ингредиента нет!")
+        return
+
+    try:
+        amount = int(input("Новое количество в граммах: "))
+
+        if amount < 0:
+            print("Количество не может быть отрицательным!")
+            return
+
+        sklad[name] = amount
+        print("Количество обновлено!")
+
+    except ValueError:
+        print("Нужно ввести число!")
+
+
+
+def admin():
+    password = input("Введите пароль администратора: ")
+
+    if password != "6767":
+        print("Неверный пароль!")
+        return
+
+    while True:
+        print("\n===== ПАНЕЛЬ АДМИНИСТРАТОРА =====")
+        print("1. Посмотреть склад")
+        print("2. Добавить ингредиент")
+        print("3. Удалить ингредиент")
+        print("4. Изменить количество ингредиента")
+        print("5. Выйти из панели администратора")
+
+        choice = input("Выбери действие: ")
+
+        if choice == "1":
+            pokazat_sklad()
+
+        elif choice == "2":
+            dobavit_ingredient()
+
+        elif choice == "3":
+            pokazat_sklad()
+            udalit_ingredient()
+
+        elif choice == "4":
+            pokazat_sklad()
+            izmenit_kolichestvo()
+
+        elif choice == "5":
+            print("Выход из панели администратора!")
+            break
+
+        else:
+            print("Неверный выбор!")
+
+
+
+while True:
+    print("\n===== ПИЦЦЕРИЯ =====")
+    print("1. Пепперони")
+    print("2. Маргарита")
+    print("3. 4 сыра")
+    print("4. Гавайская")
+    print("5. Посмотреть корзину")
+    print("6. Удалить пиццу")
+    print("7. Создать свою пиццу")
+    print("8. Выход")
+    print("9. Администратор")
+
+    choice = input("Выбери действие: ")
+
+    if choice == "1":
+        korzina.append("Пепперони")
+        print("Пепперони добавлена!")
+
+    elif choice == "2":
+        korzina.append("Маргарита")
+        print("Маргарита добавлена!")
+
+    elif choice == "3":
+        korzina.append("4 сыра")
+        print("4 сыра добавлена!")
+
+    elif choice == "4":
+        korzina.append("Гавайская")
+        print("Гавайская добавлена!")
+
+    elif choice == "5":
+        print("\nТвоя корзина:")
+        print(korzina)
+
+    elif choice == "6":
+        item = input("Какую пиццу удалить? ")
+
+        if item in korzina:
+            korzina.remove(item)
+            print("Удалено!")
+        else:
+            print("Такой пиццы нет")
+
+    elif choice == "7":
+        sozdat_pitstsu()
+
+    elif choice == "8":
+        print("Спасибо за заказ!")
+        break
+
+    elif choice == "9":
+        admin()
+
+    else:
+        print("Неверный выбор!")
